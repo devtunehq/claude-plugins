@@ -1,8 +1,8 @@
 # DevTune plugin for Claude
 
-Connects Claude to your DevTune project through the DevTune MCP server at
-`https://devtune.ai/api/mcp`, and adds skills that tell Claude which DevTune
-tool answers each question and how to report DevTune's numbers.
+Connects Claude to your DevTune project through the DevTune MCP server, and
+adds skills that tell Claude which DevTune tool answers each question and how
+to report DevTune's numbers.
 
 ## Requirements
 
@@ -10,16 +10,10 @@ tool answers each question and how to report DevTune's numbers.
 
 ## Connect
 
-In Claude Code, install it with:
-
-```text
-/plugin install devtune --marketplace devtunehq/claude-plugins
-```
-
-Then sign in to DevTune when Claude asks and choose the
-project this connection should use, and the scopes it may use. The connection
-can do what your DevTune role allows in that project. To switch projects,
-reconnect and choose another.
+Add DevTune from the Claude plugin directory. Then sign in to DevTune when
+Claude asks, and choose the project this connection should use and the scopes
+it may use. The connection can do what your DevTune role allows in that
+project. To switch projects, reconnect and choose another.
 
 ## What it covers
 
@@ -29,28 +23,27 @@ reconnect and choose another.
   demand.
 - **Actions:** the ranked fix queue, briefs, drafts and the site Audit.
 - **Results:** before/after measurement for shipped actions.
-- **Agent Picks:** which tool coding agents such as Claude Code and Codex pick
-  when asked to add a capability like auth, payments or email, how often they
-  pick you, and the losing scenarios to fix.
+- **Agent Picks:** which tool AI coding assistants pick when asked to add a
+  capability like auth, payments or email, how often they pick you, and the
+  losing scenarios to fix.
 - **Agents:** DevTune's managed agents and Dex, on plans that include them.
 
 Claude asks before calling a tool that changes project data or spends DevTune
-credits. Agent Picks, managed agents and Dex depend on your DevTune plan. DevTune never publishes content for you.
+credits. Agent Picks, managed agents and Dex depend on your DevTune plan.
+DevTune never publishes content for you.
 
 ## What it sends
 
 The plugin runs no local code. Claude calls the DevTune MCP server over HTTPS
-with an OAuth token from your DevTune sign-in, sending the tool arguments for
-each call. It sends nothing anywhere else. See the
-[DevTune privacy policy](https://devtune.ai/privacy-policy).
+as you, using your DevTune sign-in, and sends the tool arguments for each call.
+It sends nothing anywhere else. DevTune's privacy policy is linked from this
+listing.
 
-## Package layout
+## Skills
 
-- `.claude-plugin/plugin.json`: plugin identity.
-- `.mcp.json`: the DevTune MCP server.
-- `skills/get-started`: confirms which project is connected and what it can do.
-- `skills/devtune`: how to use the DevTune tools and report their numbers.
-- `skills/agent-picks`: how to read and run Agent Picks tests.
+- **Get started:** confirms which project is connected and what it can do.
+- **DevTune:** how to use the DevTune tools and report their numbers.
+- **Agent Picks:** how to read and run Agent Picks tests.
 
 ## Example prompts
 
@@ -59,10 +52,6 @@ each call. It sends nothing anywhere else. See the
 - What should we fix first to improve our AI visibility?
 - How often do coding agents pick us in our latest Agent Picks test?
 
-## Support
+## Support and license
 
-[devtune.ai/contact](https://devtune.ai/contact)
-
-## License
-
-MIT. See [LICENSE.md](LICENSE.md).
+Support is linked from this listing. The plugin is MIT licensed.

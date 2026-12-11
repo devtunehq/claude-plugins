@@ -1,6 +1,6 @@
 ---
 name: get-started
-description: Use right after DevTune is installed, or when the user asks which DevTune project is connected, what the plugin can do, or why a DevTune tool was refused.
+description: Use right after DevTune is added, or when the user asks which DevTune project is connected, what the plugin can do, or why a DevTune tool was refused.
 ---
 
 # Get started with DevTune

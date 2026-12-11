@@ -12,7 +12,7 @@ agent and model. Answer from DevTune tool results, not from general knowledge.
 
 A project can have several setups, one per category or custom job. With more
 than one, pass `setup` (its `id` or category slug) on every call; a refusal with
-`agent_picks_setup_required` lists them in `details.setups`.
+`agent_picks_setup_required` lists them in its details.
 
 If the Agent Picks tools are refused because the plan lacks Agent Picks, tell
 the user it isn't on their DevTune plan.
@@ -30,8 +30,7 @@ the user it isn't on their DevTune plan.
 | The schedule | `devtune_get_agent_picks_schedule` |
 | Categories, tools, test apps and models to set up | `devtune_get_agent_picks_catalogue` |
 
-Fields, parameters and refusal reasons are in
-[Agent Picks API and MCP](https://docs.devtune.ai/agent-picks/api-and-mcp).
+Each tool's description lists its fields, parameters and refusal reasons.
 
 ## Report picks the way DevTune measures them
 
@@ -43,7 +42,7 @@ Fields, parameters and refusal reasons are in
   them in rankings; never fold them into a competitor.
 - A `null` rate, `measured: false` or an unfinished test is not measured.
   Report it that way, never as zero.
-- When `test.scope` is `public`, the figures come from the category's public
+- When the test's scope is `public`, the figures come from the category's public
   test, not the user's own.
 - Compare two tests only when their `comparison_key` values match, and trends
   only while `judging_key` stays the same.
@@ -55,9 +54,9 @@ Fields, parameters and refusal reasons are in
 
 - Reads are safe to run without asking.
 - A paid test, re-test or schedule spends credits. Quote first with
-  `devtune_quote_agent_picks_test`, show the user `estimate.high` in credits,
-  and start only after they approve, with `max_credits` set to the amount they
-  approved. Each start needs a fresh quote; a quote expires after 15 minutes.
+  `devtune_quote_agent_picks_test`, show the user the `high` value of the
+  quote's `estimate` in credits, and start only after they approve, with
+  `max_credits` set to the amount they approved. Each start needs a fresh quote; a quote expires after 15 minutes.
 - The free starter test can be used once per work domain. Ask before starting
   it.
 - Before saving or clearing a setup, changing models, or cancelling a test,
