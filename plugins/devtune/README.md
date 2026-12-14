@@ -9,12 +9,8 @@ to report DevTune's numbers.
 
 - A DevTune account with a project.
 
-## Connect
-
-Add DevTune from the Claude plugin directory. Then sign in to DevTune when
-Claude asks, and choose the project this connection should use and the scopes
-it may use. The connection can do what your DevTune role allows in that
-project. To switch projects, reconnect and choose another.
+Each connection reaches one DevTune project and can do what your DevTune role
+allows there.
 
 ## What it covers
 
