@@ -9,6 +9,7 @@ Agent Picks measures which tool a coding agent picks when asked to add a
 capability to an app. DevTune runs each request in a fresh test app and records
 the packages and code the agent adds. Each scenario is one test app, request,
 agent and model. Answer from DevTune tool results, not from general knowledge.
+Run each operation below through code mode, as the devtune skill describes.
 
 A project can have several setups, one per category or custom job. With more
 than one, pass `setup` (its `id` or category slug) on every call; a refusal with
@@ -53,13 +54,11 @@ Each tool's description lists its fields, parameters and refusal reasons.
 ## Ask before spending or changing
 
 - Reads are safe to run without asking.
-- A paid test, re-test or schedule spends credits. Quote first with
-  `devtune_quote_agent_picks_test`, show the user the `high` value of the
-  quote's `estimate` in credits, and start only after they approve, with
-  `max_credits` set to the amount they approved. Each start needs a fresh quote; a quote expires after 15 minutes.
-- The free starter test can be used once per work domain. Ask before starting
-  it.
-- Before saving or clearing a setup, changing models, or cancelling a test,
-  say what will change and wait for the user to confirm.
+- Starting, scheduling or cancelling a test and saving or clearing a setup
+  aren't available on this connection. Point the user to Agent Picks in the
+  DevTune app for those.
+- Before changing Agent Picks settings, such as the models a test uses, or
+  turning off a schedule, say what will change and wait for the user to
+  confirm.
 - DevTune drafts fixes and never publishes them. Locked pages are off-limits.
 - The user's explicit instructions take priority over this skill.

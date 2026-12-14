@@ -6,6 +6,7 @@ description: Use right after DevTune is added, or when the user asks which DevTu
 # Get started with DevTune
 
 Confirm what the connection can reach, then show the user one useful number.
+Run each operation below through code mode, as the devtune skill describes.
 
 1. Call `devtune_get_connection_context`. Tell the user the project name and
    its domains. If `paused` is true, say the project is paused, so DevTune can
@@ -14,8 +15,8 @@ Confirm what the connection can reach, then show the user one useful number.
    connection can do: read data only, or also manage prompts and
    actions. Don't list raw scope strings unless the user asks.
 3. Call `devtune_get_visibility_summary` for the last 30 days. Report brand
-   awareness, citation presence and share of voice, and name the platforms in
-   `measurement.reportablePlatforms`. If a value is null or a platform has no
+   awareness, citation presence and share of voice, and name the platforms the
+   summary lists as reportable. If a value is null or a platform has no
    data, report it as not measured. Don't report it as zero.
 4. Offer three next steps: compare against competitors, review the Actions
    queue, or check AI Traffic.

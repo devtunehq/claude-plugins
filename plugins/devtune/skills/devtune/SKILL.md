@@ -10,6 +10,21 @@ ranks the fixes most likely to change it, and measures each fix after it
 ships. Each connection reaches one DevTune project. Answer from DevTune tool
 results, not from general knowledge.
 
+## Call DevTune through code mode
+
+This connection offers two tools, `search` and `execute`. The tables in these
+skills name each DevTune operation by its tool name. To run one, drop the
+`devtune_` prefix: call `search` with that name or a few words to get the
+operation's input schema, then call it on the `devtune` object inside an
+`execute` program and return the result. One program can run up to 12
+operations. If `search` doesn't return an operation, this connection can't run
+it: say so and point the user to the DevTune app.
+
+A change needs `humanApproved` set to true and a stable `executionId` you
+choose. Set them only after the user approves the exact change. Reuse an
+`executionId` only to fetch the outcome of a call whose response was lost,
+never to run the change again.
+
 ## Pick the starting tool
 
 | The user asks about | Start with |

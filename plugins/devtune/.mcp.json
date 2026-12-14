@@ -2,7 +2,7 @@
   "mcpServers": {
     "devtune": {
       "type": "http",
-      "url": "https://devtune.ai/api/mcp"
+      "url": "https://devtune.ai/api/mcp?mode=code"
     }
   }
 }

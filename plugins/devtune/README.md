@@ -1,7 +1,8 @@
 # DevTune plugin for Claude
 
-Connects Claude to your DevTune project through the DevTune MCP server, and
-adds skills that tell Claude which DevTune tool answers each question and how
+Connects Claude to your DevTune project through the DevTune MCP server in code
+mode, where Claude runs short programs over DevTune's operations, and adds
+skills that tell Claude which DevTune tool answers each question and how
 to report DevTune's numbers.
 
 ## Requirements
