@@ -40,7 +40,8 @@ listing.
 
 - **Get started:** confirms which project is connected and what it can do.
 - **DevTune:** how to use the DevTune tools and report their numbers.
-- **Agent Picks:** how to read and run Agent Picks tests.
+- **Agent Picks:** how to read Agent Picks tests and results. You start tests in
+  the DevTune app.
 
 ## Example prompts
 
