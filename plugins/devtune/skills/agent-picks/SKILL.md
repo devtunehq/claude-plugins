@@ -12,9 +12,7 @@ agent and model. Answer from DevTune tool results, not from general knowledge.
 Run each operation below through code mode, as the devtune skill describes.
 
 A project can have several jobs. With more than one, pass `job` (its `id` or
-`slug` from the jobs list) to every call below except cells, run traces, the
-jobs list and the catalogue, which don't take it. A call that needs it and
-doesn't get it is refused.
+`slug` from the jobs list) to every call that takes it.
 
 If the Agent Picks tools are refused because the plan lacks Agent Picks, tell
 the user it isn't on their DevTune plan.
