@@ -11,9 +11,10 @@ the packages and code the agent adds. Each scenario is one test app, request,
 agent and model. Answer from DevTune tool results, not from general knowledge.
 Run each operation below through code mode, as the devtune skill describes.
 
-A project can have several setups, one per category or custom job. With more
-than one, pass `setup` (its `id` or category slug) on every call; a refusal with
-`agent_picks_setup_required` lists them in its details.
+A project can have several jobs. With more than one, pass `job` (its `id` or
+`slug` from the jobs list) to every call below except cells, run traces, the
+jobs list and the catalogue, which don't take it. A call that needs it and
+doesn't get it is refused.
 
 If the Agent Picks tools are refused because the plan lacks Agent Picks, tell
 the user it isn't on their DevTune plan.
@@ -22,20 +23,27 @@ the user it isn't on their DevTune plan.
 
 | The user asks about | Start with |
 | --- | --- |
-| Pick and install rates from the latest test | `devtune_get_agent_picks_summary` |
-| Results by test app, request, agent and model | `devtune_get_agent_picks_cells` |
+| Pick, install, Integrate and Keep rates | `devtune_get_agent_picks_summary` |
+| Results by test app, request, agent and model | `devtune_get_agent_picks_cells` with `test_ids`, 1 to 8 ids from the history |
 | Trend across tests | `devtune_get_agent_picks_history` |
 | What happened in individual runs | `devtune_list_agent_picks_runs`, then `devtune_get_agent_picks_run_trace` |
 | Losing scenarios and what to fix | `devtune_get_agent_picks_actions` |
+| Lost picks that name nothing to fix | `devtune_get_agent_picks_findings` |
 | A test's status and credits | `devtune_get_agent_picks_test` |
 | The schedule | `devtune_get_agent_picks_schedule` |
-| Categories, tools, test apps and models to set up | `devtune_get_agent_picks_catalogue` |
+| The project's jobs | `devtune_list_agent_picks_jobs` |
+| Tools, test apps and models a job can use | `devtune_get_agent_picks_catalogue` |
 
 Each tool's description lists its fields, parameters and refusal reasons.
 
 ## Report picks the way DevTune measures them
 
 - Rates are fractions from 0 to 1: `0.42` is 42%.
+- The summary's own rates come from single tests. Its `period` pools tests over
+  `days`, 90 by default. Say which you are reporting.
+- `success` is the Integrate rate: whether the integration works when agents are
+  asked to use the user's tool. `stay` is the Keep rate: whether agents that
+  have the tool stay on it.
 - Give every rate with its likely range (`rate_low`, `rate_high`) and its
   coverage. Rates count completed runs only.
 - Pick rate and install rate are different numbers. Report both, side by side.
@@ -54,7 +62,7 @@ Each tool's description lists its fields, parameters and refusal reasons.
 ## Ask before spending or changing
 
 - Reads are safe to run without asking.
-- Starting, scheduling or cancelling a test and saving or clearing a setup
+- Starting, scheduling or cancelling a test and saving or clearing a job
   aren't available on this connection. Point the user to Agent Picks in the
   DevTune app for those.
 - Before changing Agent Picks settings, such as the models a test uses, or

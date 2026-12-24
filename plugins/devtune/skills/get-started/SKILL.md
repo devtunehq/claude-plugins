@@ -9,8 +9,9 @@ Confirm what the connection can reach, then show the user one useful number.
 Run each operation below through code mode, as the devtune skill describes.
 
 1. Call `devtune_get_connection_context`. Tell the user the project name and
-   its domains. If `paused` is true, say the project is paused, so DevTune can
-   only read its data until someone resumes it in the DevTune app.
+   its domains. If `paused` is true, say the project is paused, so most changes
+   are refused until it is resumed. Resume it with `devtune_set_project_paused`
+   only if the user approves: its schedules restart and spend credits.
 2. Read `scopes` and `features` and tell the user, in plain words, what this
    connection can do: read data only, or also manage prompts and
    actions. Don't list raw scope strings unless the user asks.
