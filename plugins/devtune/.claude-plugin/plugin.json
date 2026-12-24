@@ -1,7 +1,7 @@
 {
   "name": "devtune",
   "displayName": "DevTune",
-  "version": "1.2.3",
+  "version": "1.2.4",
   "description": "See what AI answer engines tell buyers about your product and which tools coding agents pick, what to fix next, and whether shipped fixes worked, from your DevTune project.",
   "author": {
     "name": "DevTune",

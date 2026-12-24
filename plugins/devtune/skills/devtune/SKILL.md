@@ -44,8 +44,9 @@ repeat an `uncertain` or `running` change under a new one: read what it affects.
 | DevTune's own agents, or asking Dex | `devtune_list_agents`, `devtune_list_dex_threads` |
 
 Where a read takes `promptScope`, it defaults to `unbranded`: prompts that don't
-name the user's brand. Pass `all` or `branded` to change that, and say which you
-used. Gap evidence and response history cover every prompt.
+name the user's brand. Accuracy defaults to `all`. Pass `all`, `branded` or
+`unbranded` to change that, and say which you used. Gap evidence and response
+history cover every prompt.
 
 `devtune_list_visibility_responses` is only the latest 20 answers. Use
 `devtune_list_visibility_response_history` for older ones.
